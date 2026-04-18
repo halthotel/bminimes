@@ -1,0 +1,105 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --cream: oklch(0.96 0.015 75);
+  --cream-soft: oklch(0.93 0.02 75);
+  --brown-deep: oklch(0.25 0.04 55);
+  --brown-warm: oklch(0.35 0.06 55);
+  --brown-mid: oklch(0.45 0.05 55);
+  --gold: oklch(0.72 0.12 75);
+  --gold-light: oklch(0.82 0.08 75);
+  --terracotta: oklch(0.58 0.12 45);
+  --off-white: oklch(0.98 0.005 75);
+  --text-body: oklch(0.30 0.03 55);
+  --text-muted: oklch(0.50 0.03 55);
+
+  --font-display: 'Libre Caslon Display', serif;
+  --font-body: 'Hanken Grotesk', sans-serif;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-body);
+  background: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollDown {
+  0% { top: -100%; }
+  50% { top: 100%; }
+  100% { top: 100%; }
+}
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL SYSTEM
+═══════════════════════════════════════ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="left"] {
+  transform: translateX(-40px) translateY(0);
+}
+
+[data-reveal="right"] {
+  transform: translateX(40px) translateY(0);
+}
+
+[data-reveal="scale"] {
+  transform: scale(0.92);
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero__line1,
+  .hero__line2,
+  .hero__sub,
+  .hero__cta,
+  .hero__scroll {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .hero__scroll-line::after {
+    animation: none;
+  }
+}
